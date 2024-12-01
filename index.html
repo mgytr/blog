@@ -1,1 +1,51 @@
-<h1>This is test</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mgytr's blog</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        if (localStorage.getItem('whitetheme') === 'true') {
+            document.documentElement.style.filter = 'invert()'
+            setTimeout(()=>{document.body.className = 'whitetheme'}, 50)
+        }
+        window.onload = ()=>{
+            document.querySelector('button.theme').onclick = ()=>{
+                if (localStorage.getItem('whitetheme') === 'true') {
+                    localStorage.setItem('whitetheme', 'false')
+                    document.documentElement.style.filter = ''
+                    document.body.className = ''
+                }
+                else {
+                    localStorage.setItem('whitetheme', 'true')
+                    document.documentElement.style.filter = 'invert()'
+                    document.body.className = 'whitetheme'
+                }
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="header">
+        <a href="/" class="mainpage">mgytr's blog</a> 
+    </div>
+    <br>
+    <!--<div class="post">
+        <strong class="titleblog">Blogpost title</strong>
+        <br>
+        Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet Lorem ipsum dolor sit amet...
+    </div>-->
+    <a href="/Hello World 2!.html"><div class="post">
+        <strong class="titleblog">Hello World 2!</strong>
+        <br>
+This is a second blogpost, to show that I can post more than one post!
+    </div></a><a href="/Hello World!.html"><div class="post">
+        <strong class="titleblog">Hello World!</strong>
+        <br>
+This is a test of my own blog I made myself!
+It can do bold text, italic text, s...
+    </div></a>
+    <button class="theme">🌙</button>
+</body>
+</html>
